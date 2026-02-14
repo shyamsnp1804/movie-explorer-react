@@ -24,7 +24,7 @@ const favoritesSlice = createSlice({
   reducers: {
     addFavorite: (state, action) => {
       const exists = state.find(
-        (movie) => movie.imdbID === action.payload.imdbID
+        (movie) => movie.imdbID === action.payload.imdbID,
       );
       if (!exists) {
         state.push(action.payload);
@@ -33,9 +33,7 @@ const favoritesSlice = createSlice({
     },
 
     removeFavorite: (state, action) => {
-      const updated = state.filter(
-        (movie) => movie.imdbID !== action.payload
-      );
+      const updated = state.filter((movie) => movie.imdbID !== action.payload);
       saveFavorites(updated);
       return updated;
     },
